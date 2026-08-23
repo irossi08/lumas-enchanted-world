@@ -425,10 +425,6 @@
   footer a.mail-link { color: var(--hero-gold); font-weight: 800; text-decoration: none; }
   footer .copy { font-size: 0.82rem; margin-top: 18px; color: rgba(199,188,226,0.6); }
 
-  .reveal { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-init { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  }
 </style>
 
 <header class="site-head">
@@ -640,23 +636,3 @@
     <p class="copy">&copy; 2026 Luma&rsquo;s Enchanted World. A coloring book series by Ivy Fernwood.</p>
   </div>
 </footer>
-
-<script>
-  (function () {
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var items = document.querySelectorAll('.reveal-init');
-    if (reduced || !('IntersectionObserver' in window)) {
-      items.forEach(function (el) { el.classList.add('reveal'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('reveal');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    items.forEach(function (el) { io.observe(el); });
-  })();
-</script>
